@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: msa5-meerkatgram-v1-api
