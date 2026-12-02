@@ -1,3 +1,37 @@
+server:
+  port: ${APP_PORT}
+
 spring:
   application:
     name: msa5-meerkatgram-v1-api
+    version: v1
+  web:
+    error:
+      include-stacktrace: always
+      include-message: always
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  # DB
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+  # 스키마(db/schema)와 샘플 데이터(db/dummy)는 직접 실행 (SQL 자동 실행 사용 안 함)
+  sql:
+    init:
+      mode: never
+
+# MyBatis
+mybatis:
+  mapper-locations: classpath:mappers/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
