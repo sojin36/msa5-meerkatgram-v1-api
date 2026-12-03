@@ -10,5 +10,5 @@ public record PostPaginationResponseDTO(
         boolean hasNext
 
 ) {
-    // 정적 팩토리 메소드
+    // 정적 팩토리 메소드ㅇ
 }
