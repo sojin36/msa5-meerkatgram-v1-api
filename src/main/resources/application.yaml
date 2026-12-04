@@ -35,3 +35,11 @@ mybatis:
   mapper-locations: classpath:mappers/**/*.xml
   configuration:
     map-underscore-to-camel-case: true
+
+# Log
+logging:
+  file:
+    name: logs/error.log
+  level:
+    root: info
+    com.meerkatgram.v1: debug
