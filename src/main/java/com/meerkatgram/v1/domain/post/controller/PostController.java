@@ -19,7 +19,6 @@ public class PostController {
     private final PostService postService;
 
 
-
     @GetMapping()
     public ResponseEntity<GlobalResponseDTO<PostPaginationResponseDTO>> index(
             @Valid PostIndexRequestDTO postIndexRequestDTO){
