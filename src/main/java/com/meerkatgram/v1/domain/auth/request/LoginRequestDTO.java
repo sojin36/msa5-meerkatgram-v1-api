@@ -11,5 +11,4 @@ public record LoginRequestDTO(
         @NotBlank
         @Pattern(regexp = "^[0-9a-zA-Z!@#$%^&*()_]{8,20}$")
         String password
-) {
-}
+) {}

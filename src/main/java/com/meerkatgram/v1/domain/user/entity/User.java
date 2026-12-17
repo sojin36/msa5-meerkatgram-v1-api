@@ -16,13 +16,17 @@ public class User {
     private RolePolicy role;
     private String profile;
     private String refreshToken;
-    private boolean isWithdraw = false;
+    private Boolean isWithdraw = false;
     private LocalDateTime withdrawnAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime deletedAt;
 
-    public boolean getWithdraw() {
-        return false;
+
+    // 새로 발급한 리프레시 토큰으로 교체
+    public void changeRefreshToken(String refreshToken){
+        this.refreshToken = refreshToken;
     }
+
+
 }

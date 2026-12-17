@@ -11,4 +11,14 @@
         FROM users
         WHERE deleted_at IS NULL AND email = #{email}
     </select>
+
+    <update id="updateRefreshToken">
+        UPDATE users
+        SET
+            refresh_token = #{refreshToken}
+            , updated_at = NOW()
+        WHERE
+            id = #{id}
+
+    </update>
 </mapper>
