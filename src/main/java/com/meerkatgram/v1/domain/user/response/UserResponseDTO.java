@@ -13,7 +13,7 @@ public record UserResponseDTO(
         String profile,
         LocalDateTime createdAt
 ) {
-    public static UserResponseDTO from(User user){
+    public static UserResponseDTO from(User user) {
         return new UserResponseDTO(
                 user.getId(),
                 user.getEmail(),
