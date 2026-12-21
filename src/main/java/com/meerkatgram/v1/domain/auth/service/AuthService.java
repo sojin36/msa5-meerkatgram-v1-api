@@ -88,4 +88,14 @@ public class AuthService {
 
         return authResponseDTO;
     }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void logout(long userId){
+        // 유저 정보 획득
+        User user = userMapper.findById(userId)
+                .orElseThrow(()->new BusinessException(CustomErrorCode.INVALID_TOKEN_ERROR, "유효하지 않는 회원입니다."));
+
+        // DB에 저장한 리프레시 토큰 파기 (null로 갱신)
+        userMapper.updateRefreshToken(userId, null);
+    }
 }
